@@ -72,12 +72,11 @@ public class AreaLibClient implements ClientModInitializer {
             poseStack.popPose();
         });
 
-        // TODO: Figure out how to not place it at the very top
         var keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "area_lib.key.toggle_areas",
             InputConstants.Type.KEYBOARD,
             InputConstants.UNKNOWN.getValue(),
-            new KeyMapping.Category(AreaLib.id("area_lib"))
+            KeyMapping.Category.register(AreaLib.id("area_lib"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
